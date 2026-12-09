@@ -1,0 +1,28 @@
+# ------------------------------------------------------------
+# Toolshop Test Automation Framework - Python packages
+# Needs Python 3.11 or newer (pre-commit 4.x requires 3.11+)
+#
+# Install:  pip install -r requirements.txt
+# Then:     playwright install
+# ------------------------------------------------------------
+
+# --- Test runner + browser automation ---
+pytest==9.2.0
+playwright==1.65.3
+pytest-playwright==0.10.0
+
+# --- Reporting ---
+allure-pytest==2.16.2
+
+# --- Speed and stability ---
+pytest-xdist==3.8.0            # run tests in parallel: pytest -n auto
+pytest-rerunfailures==16.7     # re-run failed tests: last resort only
+
+# --- Test data, settings and API response checks ---
+Faker==40.69.0                 # fake names, emails, addresses
+python-dotenv==1.2.4           # read settings from the .env file
+pydantic==2.14.4               # check the shape of API responses
+
+# --- Code quality ---
+ruff==0.17.6                   # find problems and format code
+pre-commit==4.7.0              # run ruff before each commit

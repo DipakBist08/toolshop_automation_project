@@ -1,0 +1,10 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+markers = [
+  "smoke: quick build check",
+  "regression: full suite",
+  "ui: browser tests",
+  "api: API-only tests",
+  "e2e: API setup + UI check",
+]

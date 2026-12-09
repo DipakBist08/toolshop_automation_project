@@ -1,0 +1,8 @@
+.venv/
+.env
+.auth/
+reports/
+test-results/
+__pycache__/
+.pytest_cache/venv/
+venv/
