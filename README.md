@@ -100,9 +100,9 @@ toolshop-automation/
 │   ├── api/
 │   └── e2e/                # API setup + UI check
 ├── test_data/              # fixed data: boundary values, special characters
+├── test_cases/             # written test cases, one CSV per feature, with IDs
 ├── docs/
 │   ├── test_plan.md
-│   ├── test_cases.csv      # test case IDs linked to automated tests
 │   └── bug_reports/
 ├── .env.example
 ├── .gitignore
@@ -166,7 +166,7 @@ markers = [
   "ui: browser tests",
   "api: API-only tests",
   "e2e: API setup + UI check",
-  "tc(id): test case ID from docs/test_cases.csv",
+  "tc(id): test case ID from test_cases/",
 ]
 ```
 
@@ -219,7 +219,7 @@ GitHub Pages serves the report from the `gh-pages` branch (Settings → Pages �
 
 Every automated test carries an ID like `TC-UI-LOGIN-002` or `TC-API-PRODUCTS-003`, in the format `TC-<layer>-<feature>-<number>`. IDs don't change once given.
 
-The full list is in [`docs/test_cases.csv`](docs/test_cases.csv), with steps, expected results and the test function that automates each case. Bugs found on the buggy version are written up in [`docs/bug_reports/`](docs/bug_reports/).
+The full list is in [`test_cases/`](test_cases/), one CSV file per feature, with steps, expected results and the test function that automates each case. Bugs found on the buggy version are written up in [`docs/bug_reports/`](docs/bug_reports/).
 
 ## Status
 
