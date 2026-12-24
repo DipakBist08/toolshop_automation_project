@@ -4,5 +4,6 @@
 reports/
 test-results/
 __pycache__/
-.pytest_cache/venv/
+.pytest_cache/
 venv/
+.claude/
