@@ -1,0 +1,7 @@
+# Runs ruff before every commit. Set up once with: pre-commit install
+repos:
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.6 # keep the same as ruff in requirements.txt and ci.yml
+    hooks:
+      - id: ruff-check
+      - id: ruff-format

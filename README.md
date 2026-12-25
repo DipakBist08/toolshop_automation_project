@@ -1,16 +1,15 @@
 # Toolshop Automation
 
 ![CI](https://github.com/DipakBist08/toolshop-automation/actions/workflows/ci.yml/badge.svg)
-![Nightly](https://github.com/DipakBist08/toolshop-automation/actions/workflows/nightly.yml/badge.svg)
 ![Python](https://img.shields.io/badge/python-3.11%2B-blue)
 
 Automated UI and API tests for [Toolshop](https://practicesoftwaretesting.com), a practice e-commerce app, written in Python with Playwright and pytest.
 
 I built this as a portfolio project to show how I'd set up test automation on a real team: tests split into clear layers, API and UI tests working together, checks on every pull request, and a report that anyone can open without running anything.
 
-**Live report:** https://DipakBist08.github.io/toolshop-automation/
+> Work in progress. This README describes the finished design; see [Status](#status) for what exists today.
 
-> Still a work in progress. See [Status](#status) for what's done.
+**Live report (once the nightly workflow is in place):** https://DipakBist08.github.io/toolshop-automation/
 
 ## What's covered
 
@@ -38,8 +37,8 @@ You need **Python 3.11+** and Git.
 git clone https://github.com/DipakBist08/toolshop-automation.git
 cd toolshop-automation
 
-python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+python -m venv venv
+source venv/bin/activate         # Windows: venv\Scripts\activate
 
 pip install -r requirements.txt
 playwright install
@@ -77,6 +76,8 @@ PWDEBUG=1 pytest -s tests/ui/test_login.py
 
 ## Project structure
 
+This is the planned layout. Some of these files don't exist yet.
+
 ```
 toolshop-automation/
 ├── .github/
@@ -99,9 +100,9 @@ toolshop-automation/
 │   ├── api/
 │   └── e2e/                # API setup + UI check
 ├── test_data/              # fixed data: boundary values, special characters
+├── test_cases/             # written test cases, one CSV per feature, with IDs
 ├── docs/
 │   ├── test_plan.md
-│   ├── test_cases.csv      # test case IDs linked to automated tests
 │   └── bug_reports/
 ├── .env.example
 ├── .gitignore
@@ -110,7 +111,7 @@ toolshop-automation/
 └── requirements.txt
 ```
 
-`.env`, `.auth/`, `reports/` and `test-results/` are git-ignored.
+`venv/`, `.env`, `.auth/`, `reports/` and `test-results/` are git-ignored.
 
 ## How it fits together
 
@@ -128,9 +129,9 @@ A hybrid test looks like this:
 @pytest.mark.e2e
 @pytest.mark.tc("TC-E2E-CHECKOUT-001")
 def test_item_added_by_api_shows_in_ui_cart(customer_page, cart_api, product_id):
-    cart_api.add_item(product_id, quantity=1)   # fast setup through the API
+    cart_api.add_item(product_id, quantity=1)  # fast setup through the API
     cart = CartPage(customer_page).open()
-    cart.expect_item_count(1)                   # check what the user sees
+    cart.expect_item_count(1)  # check what the user sees
 ```
 
 ## Configuration
@@ -165,7 +166,7 @@ markers = [
   "ui: browser tests",
   "api: API-only tests",
   "e2e: API setup + UI check",
-  "tc(id): test case ID from docs/test_cases.csv",
+  "tc(id): test case ID from test_cases/",
 ]
 ```
 
@@ -195,7 +196,7 @@ You can also drop the zip into https://trace.playwright.dev.
 ## CI
 
 - **ci.yml** runs on every push and pull request to `main` and `dev`: ruff first, then the smoke tests on Chromium. If a test fails, the trace, video and screenshot are uploaded so I can see what happened.
-- **nightly.yml** runs every night, or by hand from the Actions tab. It runs the full suite on Chromium, Firefox and WebKit, then builds the Allure report (with history from previous runs) and publishes it to the `gh-pages` branch.
+- **nightly.yml** (planned) runs every night, or by hand from the Actions tab. It runs the full suite on Chromium, Firefox and WebKit, then builds the Allure report (with history from previous runs) and publishes it to the `gh-pages` branch.
 
 Settings the workflows need (Settings → Secrets and variables → Actions):
 
@@ -218,7 +219,7 @@ GitHub Pages serves the report from the `gh-pages` branch (Settings → Pages �
 
 Every automated test carries an ID like `TC-UI-LOGIN-002` or `TC-API-PRODUCTS-003`, in the format `TC-<layer>-<feature>-<number>`. IDs don't change once given.
 
-The full list is in [`docs/test_cases.csv`](docs/test_cases.csv), with steps, expected results and the test function that automates each case. Bugs found on the buggy version are written up in [`docs/bug_reports/`](docs/bug_reports/).
+The full list is in [`test_cases/`](test_cases/), one CSV file per feature, with steps, expected results and the test function that automates each case. Bugs found on the buggy version are written up in [`docs/bug_reports/`](docs/bug_reports/).
 
 ## Status
 
@@ -245,7 +246,7 @@ The browsers aren't installed. Run `playwright install`.
 There's a typo in a marker, or a new marker hasn't been added to `pyproject.toml`.
 
 **PowerShell won't run `Activate.ps1`**
-Use Command Prompt and run `.venv\Scripts\activate.bat` instead.
+Use Command Prompt and run `venv\Scripts\activate.bat` instead.
 
 **Passes locally, fails in CI**
 Check the repository secrets are set, then download the trace from the failed run and open it.
