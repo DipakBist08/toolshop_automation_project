@@ -1,0 +1,8 @@
+{
+  "workbench.colorCustomizations": {
+    "list.activeSelectionBackground": "#0E639C",
+    "list.activeSelectionForeground": "#FFFFFF",
+    "list.inactiveSelectionBackground": "#264F78",
+    "list.inactiveSelectionForeground": "#FFFFFF"
+  }
+}

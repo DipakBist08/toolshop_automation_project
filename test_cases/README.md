@@ -16,7 +16,7 @@ Every file has the same header row. To start a new feature, copy the header from
 | `preconditions` | What must be true before the steps, such as "customer account exists". |
 | `steps` | Numbered steps, all in one cell. |
 | `expected_result` | What should be observed at the end. |
-| `automated_test` | The test that covers it, such as `tests/ui/test_login.py::test_login_succeeds`. Blank until automated. |
+| `automated_test` | The test that covers it, such as `tests/ui/test_user_login.py::test_valid_customer_can_login`. Blank until automated. |
 | `status` | `Not automated`, `Automated` or `Manual only`. |
 
 A cell that contains a comma or a line break must be wrapped in double quotes. A spreadsheet program does this for you.
@@ -27,7 +27,7 @@ The automated test carries the same ID in a marker:
 
 ```python
 @pytest.mark.tc("TC-UI-LOGIN-001")
-def test_login_succeeds(): ...
+def test_valid_customer_can_login(): ...
 ```
 
 When a case is automated, fill in `automated_test` and set `status` to `Automated`.
