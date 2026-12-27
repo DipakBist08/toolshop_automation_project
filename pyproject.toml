@@ -8,5 +8,9 @@ markers = [
   "ui:browser tests",
   "api: API only-test",
   "e2e:API setup + UI check",
+  "security:login security checks",
+  "p1:high priority, runs first",
+  "p2:medium priority",
+  "p3:low priority, runs last",
   "tc(id):test case ID from test_cases/"
 ]
