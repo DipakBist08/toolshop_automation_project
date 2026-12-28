@@ -26,17 +26,19 @@ def test_valid_customer_can_login(page: Page):
 @pytest.mark.ui
 @pytest.mark.p1
 @pytest.mark.tc("TC-UI-LOGIN-002")
-def test_locked_customer_cannot_login(page: Page, new_customer):
+def test_locked_customer_cannot_login(page: Page):
     login_page = LoginPage(page)
 
-    # Lock the account: 3 wrong passwords
+    # The account starts unlocked: 3 wrong passwords lock it.
+    # If an earlier run already locked it, these attempts are refused as well.
     for _ in range(3):
         login_page.open()
-        login_page.login(new_customer["email"], "WrongPass123!")
-        expect(login_page.invalid_login_error).to_be_visible()
+        login_page.login(settings.customer_locked_email, "WrongPass123!")
+        expect(login_page.login_error).to_be_visible()
 
+    # Now even the correct password is refused
     login_page.open()
-    login_page.login(new_customer["email"], new_customer["password"])
+    login_page.login(settings.customer_locked_email, settings.customer_locked_password)
     expect(login_page.account_locked_error).to_have_text(
         "Account locked, too many failed attempts. Please contact the administrator."
     )
