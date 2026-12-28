@@ -26,6 +26,7 @@ class LoginPage:
 
         self.login_button = page.locator('[data-test="login-submit"]')
 
+        self.login_error = page.locator('[data-test="login-error"]')
         self.account_locked_error = page.get_by_text(
             "Account locked, too many failed attempts"
         )
